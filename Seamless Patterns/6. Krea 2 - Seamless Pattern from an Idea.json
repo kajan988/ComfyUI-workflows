@@ -1,0 +1,1524 @@
+{
+  "revision": 0,
+  "last_node_id": 23,
+  "last_link_id": 21,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        218
+      ],
+      "size": [
+        420,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "weight_dtype",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load Diffusion Model (Krea 2 Turbo)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2\\krea2_turbo_fp8_scaled.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "krea2\\krea2_turbo_fp8_scaled.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#f66744",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        356
+      ],
+      "size": [
+        420,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            5,
+            17
+          ]
+        }
+      ],
+      "title": "Load CLIP (Qwen3-VL 4B, reads the prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      },
+      "color": "#f66744",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        518
+      ],
+      "size": [
+        420,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Load VAE (Qwen Image VAE)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "color": "#f66744",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 4,
+      "type": "PixaromaAIPrompt",
+      "pos": [
+        460,
+        218
+      ],
+      "size": [
+        480,
+        560
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 17
+        },
+        {
+          "localized_name": "image",
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "video",
+          "name": "video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "AI Prompt Pixaroma (1. your idea in a few words)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaAIPrompt",
+        "aiPromptState": {
+          "temperature": 0.3,
+          "max_length": 300,
+          "top_k": 64,
+          "top_p": 0.95,
+          "min_p": 0.05,
+          "repetition_penalty": 1.05,
+          "presence_penalty": 0,
+          "do_sample": true,
+          "thinking": false,
+          "use_default_template": true,
+          "idea": "lemons and white blossoms",
+          "formula": "You are an expert prompt writer for an image model that makes repeating patterns and textures. A separate tool makes the edges of the picture join, so your only job is a picture that is worth repeating. Turn the idea below into one image prompt.\n\nFirst decide what the idea is. A SURFACE PATTERN is a print for fabric, wallpaper, wrapping paper or a phone case: flowers, fruit, animals, objects, shapes, stripes, checks, plaid, ornaments. A MATERIAL TEXTURE is a real surface: wood, stone, brick, tiles, marble, metal, fabric weave, knit, leather, grass, sand, soil.\n\nFor a surface pattern, begin with the words \"A flat surface pattern design of\" and name the style the idea asks for, such as a flat vector illustration, a watercolour, hand-drawn ink, a block print or a retro print; when it names none, make it a flat vector illustration. Spread the motifs evenly over the whole surface with similar gaps between them, at a similar size unless the idea asks for big and small ones, turned in varied directions when that suits them. Name the background colour and a palette of three or four colours.\n\nFor a material texture, begin with the words \"A texture of\" and say it is seen straight from above in flat, even, diffuse light. Describe the material and its fine surface detail so that it looks the same over the whole surface, with small natural variation.\n\nStripes, checks, plaid, waves, zigzags and lines run across the whole surface from edge to edge, with the same width and the same spacing everywhere. Name their direction: horizontal, vertical or diagonal.\n\nKeep faith with the idea. Read its words as a person would and write them as natural English. Every motif, colour and style in it must survive; add only the background and the palette. Write only about the surface itself: its motifs or its material, their colours, sizes and spacing, filled evenly from edge to edge.\n\nWrite ONE flowing paragraph of plain English, between 40 and 80 words, in ordinary sentences. Use no title, preamble, explanation, list of keywords or quotation marks. Every sentence says what IS on the surface. For a surface pattern, your last sentence names the background colour and says the motifs fill the whole surface evenly. For a material texture, your last sentence names the main colours of the material and says it covers the whole surface evenly.\n\nIDEA:\n",
+          "model": "",
+          "clip_type": "minimax",
+          "order": "idea",
+          "sep": "newline",
+          "seed": 1,
+          "release_model": false,
+          "system_formula": false,
+          "mtp": false,
+          "seed_mode": "fixed",
+          "idea_share": 0.272
+        }
+      },
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 5,
+      "type": "PixaromaSizes",
+      "pos": [
+        980,
+        218
+      ],
+      "size": [
+        266,
+        224
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "links": [
+            19
+          ]
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "links": [
+            20
+          ]
+        },
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "title": "Sizes Pixaroma (2. tile size)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaSizes",
+        "sizesState": "{\"version\":1,\"sizes\":[[1536,1536],[1024,1024],[1536,1024]],\"selected\":0,\"orientation\":\"landscape\",\"snap\":16,\"accent\":null,\"collapsed\":false,\"starred\":[],\"w\":1536,\"h\":1536}"
+      },
+      "widgets_values": [
+        {
+          "version": 1,
+          "sizes": [
+            [
+              1536,
+              1536
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1536,
+              1024
+            ]
+          ],
+          "selected": 0,
+          "orientation": "landscape",
+          "snap": 16,
+          "accent": null,
+          "collapsed": false,
+          "starred": [],
+          "tags": {},
+          "w": 1536,
+          "h": 1536
+        }
+      ],
+      "widgets_values_named": {
+        "sizes_ui": {
+          "version": 1,
+          "sizes": [
+            [
+              1536,
+              1536
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1536,
+              1024
+            ]
+          ],
+          "selected": 0,
+          "orientation": "landscape",
+          "snap": 16,
+          "accent": null,
+          "collapsed": false,
+          "starred": [],
+          "tags": {},
+          "w": 1536,
+          "h": 1536
+        }
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 6,
+      "type": "PixaromaSeed",
+      "pos": [
+        980,
+        520
+      ],
+      "size": [
+        320,
+        86
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "Seed Pixaroma (3. fixed or random)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaSeed",
+        "seedState": "{\"seed\":2,\"mode\":\"fixed\",\"compact\":true,\"digits\":16}"
+      },
+      "widgets_values": [
+        {
+          "seed": 2,
+          "mode": "fixed",
+          "compact": true,
+          "digits": 16
+        }
+      ],
+      "widgets_values_named": {
+        "seed_ui": {
+          "seed": 2,
+          "mode": "fixed",
+          "compact": true,
+          "digits": 16
+        }
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1404,
+        542
+      ],
+      "size": [
+        400,
+        88
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            6,
+            8
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (reads the prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 8,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1404,
+        686
+      ],
+      "size": [
+        338,
+        26
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "ConditioningZeroOut (empty negative)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 9,
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        1404,
+        768
+      ],
+      "size": [
+        349,
+        106
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 19
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 20
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "Empty SD3 Latent Image (blank canvas)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        1536,
+        1536,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1536,
+        "height": 1536,
+        "batch_size": 1
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 10,
+      "type": "Krea2EnhancerPixaroma",
+      "pos": [
+        1404,
+        218
+      ],
+      "size": [
+        361,
+        82
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "enabled",
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enabled"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Krea2 Enhancer Pixaroma (sharper detail)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "Krea2EnhancerPixaroma"
+      },
+      "widgets_values": [
+        true,
+        0.1
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "strength": 0.1
+      },
+      "color": "#25494f",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 11,
+      "type": "SeamlessTilePixaroma",
+      "pos": [
+        980,
+        684
+      ],
+      "size": [
+        384,
+        78
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "localized_name": "tile",
+          "name": "tile",
+          "type": "COMBO",
+          "widget": {
+            "name": "tile"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "Seamless Tile Pixaroma (4. which edges join)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "SeamlessTilePixaroma"
+      },
+      "widgets_values": [
+        "Both"
+      ],
+      "widgets_values_named": {
+        "tile": "Both"
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 12,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        1404,
+        378
+      ],
+      "size": [
+        365,
+        58
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "localized_name": "backend",
+          "name": "attention",
+          "type": "COMBO",
+          "widget": {
+            "name": "attention"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Model Attention Backend (faster attention)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "ModelAttentionBackend"
+      },
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      },
+      "color": "#25494f",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 13,
+      "type": "KSampler",
+      "pos": [
+        1404,
+        930
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 21
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "KSampler (8 steps)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        0,
+        "fixed",
+        8,
+        1,
+        "er_sde",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "er_sde",
+        "scheduler": "simple",
+        "denoise": 1
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 14,
+      "type": "VAEDecode",
+      "pos": [
+        1404,
+        1248
+      ],
+      "size": [
+        363,
+        46
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "VAE Decode (uses the Seamless Tile VAE)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "VAEDecode"
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 15,
+      "type": "SeamlessPreviewPixaroma",
+      "pos": [
+        1844,
+        218
+      ],
+      "size": [
+        560,
+        700
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "localized_name": "view",
+          "name": "view",
+          "type": "COMBO",
+          "widget": {
+            "name": "view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        },
+        {
+          "localized_name": "tiled",
+          "name": "tiled",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Seamless Preview Pixaroma (the repeat + seam check)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "SeamlessPreviewPixaroma"
+      },
+      "widgets_values": [
+        "2x2"
+      ],
+      "widgets_values_named": {
+        "view": "2x2"
+      },
+      "color": "#4f2525",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 16,
+      "type": "PixaromaSwitch",
+      "pos": [
+        2444,
+        218
+      ],
+      "size": [
+        270,
+        76
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "​",
+          "name": "input_1",
+          "type": "*",
+          "link": 14
+        },
+        {
+          "label": "​",
+          "name": "input_2",
+          "type": "*",
+          "link": 15
+        },
+        {
+          "label": "​",
+          "name": "input_3",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "output",
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "Switch Pixaroma (what to save)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaSwitch",
+        "switchState": {
+          "activeIndex": 1,
+          "labels": {
+            "1": "Tile",
+            "2": "Repeated pattern"
+          },
+          "visibleCount": 3
+        }
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 17,
+      "type": "PixaromaSaveImage",
+      "pos": [
+        2754,
+        218
+      ],
+      "size": [
+        474,
+        562
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "localized_name": "name",
+          "name": "name",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Save Image Pixaroma (saves what you picked)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaSaveImage",
+        "saveImageState": "{\"version\":1,\"folder\":\"\",\"pattern\":\"Seamless Patterns/from_idea_%counter%\",\"format\":\"png\",\"quality\":100,\"embedWorkflow\":true,\"civitaiMeta\":false,\"saveOnRun\":true,\"dateStyle\":\"yyyy-MM-dd\",\"counterDigits\":3,\"folded\":false,\"hideBarWhenFolded\":false,\"webpLossless\":false,\"inputSubfolders\":false,\"showOpen\":true,\"showCopy\":true,\"showFolder\":true,\"showPng\":true,\"showJpg\":true,\"showWebp\":true}"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "pixaroma_save_image": ""
+      },
+      "color": "#4f2525",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 18,
+      "type": "PixaromaLabel",
+      "pos": [
+        -289,
+        84
+      ],
+      "size": [
+        569,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaLabel"
+      },
+      "widgets_values": [
+        "{\"text\":\"Krea 2 - Seamless Pattern from an Idea\",\"fontSize\":31,\"fontFamily\":\"Arial\",\"fontColor\":\"#ffffff\",\"textAlign\":\"left\",\"backgroundColor\":\"#f66744\",\"padding\":10,\"borderRadius\":0,\"opacity\":1,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"Krea 2 - Seamless Pattern from an Idea\",\"fontSize\":31,\"fontFamily\":\"Arial\",\"fontColor\":\"#ffffff\",\"textAlign\":\"left\",\"backgroundColor\":\"#f66744\",\"padding\":10,\"borderRadius\":0,\"opacity\":1,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 19,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        189
+      ],
+      "size": [
+        249,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>MODELS AND NODES USED IN THIS WORKFLOW</h1><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Made and tested on <b>ComfyUI 0.45.2</b>. On an older ComfyUI a node can show red or a model may not load (Model Attention Backend came in 0.32.0): update ComfyUI first.</p><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load Diffusion Model</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download krea2_turbo_fp8_scaled.safetensors<span class=\\\"pix-note-btnsize\\\">13.1 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/diffusion_models/krea2</div><p>\\n\\n</p><p>Create the <code>krea2</code> folder if it does not exist.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"CLIP\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load CLIP</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download qwen3vl_4b_fp8_scaled.safetensors<span class=\\\"pix-note-btnsize\\\">5.24 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/text_encoders</div><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"VAE\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load VAE</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download qwen_image_vae.safetensors<span class=\\\"pix-note-btnsize\\\">254 MB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/vae</div><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;License</h2><p>\\n\\n</p><p>Krea 2 is released under the <b>Krea 2 Community License</b>. The pictures you make are yours, but you may use them commercially only while your company earns <b>under US$1 million</b> a year. Read it before you use the model for paid work, or use the Z-Image workflow (Apache 2.0).</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/blob/main/LICENSE.pdf\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Krea 2 license</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;After placing the files, restart ComfyUI or refresh model lists using the <b>R</b> shortcut. Already have a model in another folder? Click its name on the orange Load node and pick it from the list.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"nodes-installed\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Nodes Installed from Manager</h2><p>\\n\\n</p><ul><li>Pixaroma: <b>update to the latest version</b> (these workflows need at least <b>1.4.256</b>). A node shows red or missing? Update Pixaroma.</li></ul><p>\\n\\n</p><p><b>Which version is the newest?</b> The <b>Latest Pixaroma version</b> button shows it and what is new in it. The help page has the update steps for every kind of install.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/latest/?need=1.4.256\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Latest Pixaroma version</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/#update\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">How to update Pixaroma</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"puzzle\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something missing?</h2><p>\\n\\n</p><p>Each button opens a short video that shows the fix, with the steps written under it.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-nodes/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Red or missing nodes</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-models/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">A model file is missing</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/refresh/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Buttons missing after an update</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"pixaroma\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Resources</h2><p>\\n\\n</p><p>\\n  <a class=\\\"pix-note-discord\\\" href=\\\"https://discord.com/invite/gggpkVgBf3\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Join Discord</a>&nbsp;\\n  <a class=\\\"pix-note-yt\\\" href=\\\"https://www.youtube.com/@pixaroma\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Pixaroma YouTube Channel</a>&nbsp;\\n  <span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/report/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Ask for help</a></span>&nbsp;\\n</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Download Models\",\"icon\":\"download-model\",\"color\":\"#f66744\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>MODELS AND NODES USED IN THIS WORKFLOW</h1><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Made and tested on <b>ComfyUI 0.45.2</b>. On an older ComfyUI a node can show red or a model may not load (Model Attention Backend came in 0.32.0): update ComfyUI first.</p><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load Diffusion Model</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download krea2_turbo_fp8_scaled.safetensors<span class=\\\"pix-note-btnsize\\\">13.1 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/diffusion_models/krea2</div><p>\\n\\n</p><p>Create the <code>krea2</code> folder if it does not exist.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"CLIP\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load CLIP</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download qwen3vl_4b_fp8_scaled.safetensors<span class=\\\"pix-note-btnsize\\\">5.24 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/text_encoders</div><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"VAE\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load VAE</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download qwen_image_vae.safetensors<span class=\\\"pix-note-btnsize\\\">254 MB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/vae</div><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;License</h2><p>\\n\\n</p><p>Krea 2 is released under the <b>Krea 2 Community License</b>. The pictures you make are yours, but you may use them commercially only while your company earns <b>under US$1 million</b> a year. Read it before you use the model for paid work, or use the Z-Image workflow (Apache 2.0).</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/Comfy-Org/Krea-2/blob/main/LICENSE.pdf\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Krea 2 license</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;After placing the files, restart ComfyUI or refresh model lists using the <b>R</b> shortcut. Already have a model in another folder? Click its name on the orange Load node and pick it from the list.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"nodes-installed\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Nodes Installed from Manager</h2><p>\\n\\n</p><ul><li>Pixaroma: <b>update to the latest version</b> (these workflows need at least <b>1.4.256</b>). A node shows red or missing? Update Pixaroma.</li></ul><p>\\n\\n</p><p><b>Which version is the newest?</b> The <b>Latest Pixaroma version</b> button shows it and what is new in it. The help page has the update steps for every kind of install.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/latest/?need=1.4.256\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Latest Pixaroma version</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/#update\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">How to update Pixaroma</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"puzzle\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something missing?</h2><p>\\n\\n</p><p>Each button opens a short video that shows the fix, with the steps written under it.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-nodes/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Red or missing nodes</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-models/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">A model file is missing</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/refresh/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Buttons missing after an update</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"pixaroma\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Resources</h2><p>\\n\\n</p><p>\\n  <a class=\\\"pix-note-discord\\\" href=\\\"https://discord.com/invite/gggpkVgBf3\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Join Discord</a>&nbsp;\\n  <a class=\\\"pix-note-yt\\\" href=\\\"https://www.youtube.com/@pixaroma\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Pixaroma YouTube Channel</a>&nbsp;\\n  <span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/report/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Ask for help</a></span>&nbsp;\\n</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Download Models\",\"icon\":\"download-model\",\"color\":\"#f66744\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 20,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        294
+      ],
+      "size": [
+        191,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>HOW TO USE</h1><p>\\n\\n</p><p>Make a seamless pattern from a few words. <b>AI Prompt Pixaroma</b> turns your idea into a full pattern prompt, <b>Krea 2</b> draws the pattern, and <b>Seamless Tile Pixaroma</b> makes its edges join, so the tile repeats with no visible line.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"to-do\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Steps</h2><p>\\n\\n</p><ol><li>Type your idea in <b>AI Prompt Pixaroma</b> (1): a motif and, if you like, colours or a style. <i>tiny red hearts</i>, <i>lemons on navy</i>, <i>folk birds, block print</i>.</li><li>Pick the size of one tile on <b>Sizes Pixaroma</b> (2). 1536 x 1536 is Krea 2's best size for patterns.</li><li>Leave the seed (3) on <b>F</b> to repeat a pattern, or switch it to <b>R</b> for a new one each Run. AI Prompt keeps its own seed, so the prompt stays the same.</li><li>Leave <b>Seamless Tile Pixaroma</b> (4) on <b>Both</b>, and press <b>Run</b>. The prompt AI Prompt wrote shows in its lower box; <b>Seamless Preview Pixaroma</b> shows the tile repeated, and <b>Save Image Pixaroma</b> saves the tile (or the repeated pattern: see <i>What to save</i> below).</li></ol><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Good to know</h2><p>\\n\\n</p><ul><li>When your idea names no style, AI Prompt picks one: in our tests it usually chose <i>hand-drawn ink</i>, sometimes watercolour. Add the style you want to the idea: <i>lemons, watercolour</i>, <i>lemons, flat vector</i>, <i>lemons, block print</i>. Read the prompt in AI Prompt's lower box when a result surprises you.</li><li><b>What to save:</b> <b>Switch Pixaroma</b> before Save Image picks it. <b>Tile</b> (the default) saves one tile, the file you repeat in other apps for prints, fabric or games. <b>Repeated pattern</b> saves the tile repeated the way Seamless Preview's view shows it (2x2, 3x3, Offset...), to show or share the pattern: a bigger picture, 3072 x 3072 for a 1536 tile in the 2x2 view. Click a row's toggle to pick it.</li><li><b>Saving for print?</b> Click the gear on <b>Save Image Pixaroma</b> and turn on <b>Print resolution (300 ppi)</b>. The pixels stay the same, but the PNG or JPG says 300 ppi, so print apps open it at print size: a 1536 px tile is about 13 cm (5.1 in) wide. Off, apps read it as 72 ppi, for screens.</li><li>Two more presets on AI Prompt write for a special job: <b>Seamless textile print</b> (fabric, with a print method like block print or toile) and <b>Seamless game texture</b> (a flat, top-down material for a game: stone, wood, metal, grass). Open AI Prompt's settings (the gear on the node), pick one under Presets, and Run again. To go back, pick <b>Seamless pattern - prompt from an idea</b>. Keep Seamless game texture for materials: on cherries and blossoms it drew faint plank lines across a tester's tile.</li><li>Want a different prompt for the same idea? Change the seed on AI Prompt Pixaroma.</li><li><b>The seam check</b> on Seamless Preview: <b>PASS</b> means no line where the edges meet. It checks the join, not the picture, so look at the repeat too, for a line or a block the tile itself draws. <b>WARN</b> can be a line of the pattern itself that happens to sit on the edge, like a joint between two planks or tiles: click the <b>view</b> row on Seamless Preview (it shows <b>2x2</b>), pick <b>Offset</b>, which puts the corners in the middle, and look. <b>FAIL</b> means a visible line. That is expected with Seamless Tile on <b>Off</b>, and on the edges you did not pick with <b>Left and right</b> or <b>Up and down</b>. On <b>Both</b>, check that VAE Decode takes its VAE from Seamless Tile Pixaroma.</li><li><b>Model Attention Backend</b> makes the render 12 to 14 % faster with the same patterns in our tests. It needs an Nvidia or AMD card; on any other it uses the normal attention by itself.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"question-mark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something not working?</h2><p>\\n\\n</p><p>Each button opens the answer on the Pixaroma help page.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/faq/#q-ai-prompt-local\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">What AI Prompt needs</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/faq/#q-save-other-folder\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Save to your own folder</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/look/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Nodes look different from the video</a></span>&nbsp;</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"How to Use\",\"icon\":\"to-do\",\"color\":\"#2a9d8f\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>HOW TO USE</h1><p>\\n\\n</p><p>Make a seamless pattern from a few words. <b>AI Prompt Pixaroma</b> turns your idea into a full pattern prompt, <b>Krea 2</b> draws the pattern, and <b>Seamless Tile Pixaroma</b> makes its edges join, so the tile repeats with no visible line.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"to-do\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Steps</h2><p>\\n\\n</p><ol><li>Type your idea in <b>AI Prompt Pixaroma</b> (1): a motif and, if you like, colours or a style. <i>tiny red hearts</i>, <i>lemons on navy</i>, <i>folk birds, block print</i>.</li><li>Pick the size of one tile on <b>Sizes Pixaroma</b> (2). 1536 x 1536 is Krea 2's best size for patterns.</li><li>Leave the seed (3) on <b>F</b> to repeat a pattern, or switch it to <b>R</b> for a new one each Run. AI Prompt keeps its own seed, so the prompt stays the same.</li><li>Leave <b>Seamless Tile Pixaroma</b> (4) on <b>Both</b>, and press <b>Run</b>. The prompt AI Prompt wrote shows in its lower box; <b>Seamless Preview Pixaroma</b> shows the tile repeated, and <b>Save Image Pixaroma</b> saves the tile (or the repeated pattern: see <i>What to save</i> below).</li></ol><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Good to know</h2><p>\\n\\n</p><ul><li>When your idea names no style, AI Prompt picks one: in our tests it usually chose <i>hand-drawn ink</i>, sometimes watercolour. Add the style you want to the idea: <i>lemons, watercolour</i>, <i>lemons, flat vector</i>, <i>lemons, block print</i>. Read the prompt in AI Prompt's lower box when a result surprises you.</li><li><b>What to save:</b> <b>Switch Pixaroma</b> before Save Image picks it. <b>Tile</b> (the default) saves one tile, the file you repeat in other apps for prints, fabric or games. <b>Repeated pattern</b> saves the tile repeated the way Seamless Preview's view shows it (2x2, 3x3, Offset...), to show or share the pattern: a bigger picture, 3072 x 3072 for a 1536 tile in the 2x2 view. Click a row's toggle to pick it.</li><li><b>Saving for print?</b> Click the gear on <b>Save Image Pixaroma</b> and turn on <b>Print resolution (300 ppi)</b>. The pixels stay the same, but the PNG or JPG says 300 ppi, so print apps open it at print size: a 1536 px tile is about 13 cm (5.1 in) wide. Off, apps read it as 72 ppi, for screens.</li><li>Two more presets on AI Prompt write for a special job: <b>Seamless textile print</b> (fabric, with a print method like block print or toile) and <b>Seamless game texture</b> (a flat, top-down material for a game: stone, wood, metal, grass). Open AI Prompt's settings (the gear on the node), pick one under Presets, and Run again. To go back, pick <b>Seamless pattern - prompt from an idea</b>. Keep Seamless game texture for materials: on cherries and blossoms it drew faint plank lines across a tester's tile.</li><li>Want a different prompt for the same idea? Change the seed on AI Prompt Pixaroma.</li><li><b>The seam check</b> on Seamless Preview: <b>PASS</b> means no line where the edges meet. It checks the join, not the picture, so look at the repeat too, for a line or a block the tile itself draws. <b>WARN</b> can be a line of the pattern itself that happens to sit on the edge, like a joint between two planks or tiles: click the <b>view</b> row on Seamless Preview (it shows <b>2x2</b>), pick <b>Offset</b>, which puts the corners in the middle, and look. <b>FAIL</b> means a visible line. That is expected with Seamless Tile on <b>Off</b>, and on the edges you did not pick with <b>Left and right</b> or <b>Up and down</b>. On <b>Both</b>, check that VAE Decode takes its VAE from Seamless Tile Pixaroma.</li><li><b>Model Attention Backend</b> makes the render 12 to 14 % faster with the same patterns in our tests. It needs an Nvidia or AMD card; on any other it uses the normal attention by itself.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"question-mark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something not working?</h2><p>\\n\\n</p><p>Each button opens the answer on the Pixaroma help page.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/faq/#q-ai-prompt-local\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">What AI Prompt needs</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/faq/#q-save-other-folder\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Save to your own folder</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/look/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Nodes look different from the video</a></span>&nbsp;</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"How to Use\",\"icon\":\"to-do\",\"color\":\"#2a9d8f\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 21,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        399
+      ],
+      "size": [
+        186,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>WHAT EACH NODE DOES</h1><p>\\n\\n</p><p>The colour of a node tells you what kind of node it is. Nothing here needs changing except the blue ones (and an orange one whose model file sits in another folder on your PC).</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Models to download</h2><p>\\n\\n</p><p>Orange. Each one needs a file from the <b>Download Models</b> note. Shown as missing, but you have the file in another folder? Click the model name on the node and pick it.</p><p>\\n\\n</p><ul><li><b>Load Diffusion Model (Krea 2 Turbo)</b> - The image model, <b>Krea 2 Turbo</b> from Krea: 8 steps, CFG 1. It understands long, detailed prompts well, so it is the best one here for prints with several motifs.</li><li><b>Load CLIP (Qwen3-VL 4B, reads the prompt)</b> - Reads your prompt and turns the words into something the image model understands.</li><li><b>Load VAE (Qwen Image VAE)</b> - Turns the finished render into a picture you can see, and a picture into the model's own format.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The steps you set</h2><p>\\n\\n</p><p>Blue. These are the only nodes you need to touch; the numbered ones are the steps in How to Use.</p><p>\\n\\n</p><ul><li><b>AI Prompt Pixaroma (1. your idea in a few words)</b> - Type a short idea: <i>tiny red hearts</i>, <i>lemon block print</i>, <i>mossy castle wall</i>. The preset <b>Seamless pattern - prompt from an idea</b> turns it into a full pattern prompt and shows it in the box below. It runs on Qwen3-VL 4B, Krea 2's own text encoder, through the wire from Load CLIP.</li><li><b>Sizes Pixaroma (2. tile size)</b> - The size of ONE tile. 1536 x 1536, 1024 x 1024, 1536 x 1024. 1536 x 1536 is Krea 2's best size for patterns.</li><li><b>Seed Pixaroma (3. fixed or random)</b> - The pattern's seed. <b>F</b> (fixed) gives the same pattern every Run, <b>R</b> (random) a new one each Run. The demo uses seed <b>2</b>. It does not change the prompt: AI Prompt has its own seed.</li><li><b>Seamless Tile Pixaroma (4. which edges join)</b> - Makes the model draw a picture whose edges join: put it next to itself and you see no line. <b>Both</b> joins every edge (patterns, textures), <b>Left and right</b> or <b>Up and down</b> only one pair, <b>Off</b> makes a normal picture. It changes the model AND the VAE, so the VAE Decode takes the VAE from this node.</li><li><b>Switch Pixaroma (what to save)</b> - Picks what Save Image saves. <b>Tile</b>: one tile, the file you repeat in other apps (print, fabric, games). <b>Repeated pattern</b>: the tile repeated the way Seamless Preview's view shows it (2x2, 3x3, Offset...), to show or share the pattern. Click a row's toggle to pick it.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"attention\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Working in the background</h2><p>\\n\\n</p><p>Teal. They run by themselves. The line next to each one says if there is anything worth changing.</p><p>\\n\\n</p><ul><li><b>Krea2 Enhancer Pixaroma (sharper detail)</b> - Gives Krea 2 sharper, bolder detail. On at 0.1, the setting of our Krea 2 workflows. The edges still join with it on.</li><li><b>Model Attention Backend (faster attention)</b> - Switches the model to Comfy Kitchen's faster attention. In our tests the patterns looked the same and the render was 12 to 14 % faster. It is a core ComfyUI node; on a card where it is not available it falls back to the normal attention by itself.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The work</h2><p>\\n\\n</p><p>Green. They run by themselves.</p><p>\\n\\n</p><ul><li><b>CLIP Text Encode (reads the prompt)</b> - Reads the prompt through the text encoder.</li><li><b>ConditioningZeroOut (empty negative)</b> - An empty negative prompt. Krea 2 Turbo runs at CFG 1, where the negative does nothing, but the KSampler still needs one plugged in.</li><li><b>Empty SD3 Latent Image (blank canvas)</b> - The blank canvas the picture is painted on, at the size it receives from Sizes Pixaroma.</li><li><b>KSampler (8 steps)</b> - The render: 8 steps, CFG 1, er_sde, simple, the settings of our Krea 2 workflows.</li><li><b>VAE Decode (uses the Seamless Tile VAE)</b> - Turns the finished render into a picture. Its VAE comes from Seamless Tile Pixaroma: a plain VAE would leave a faint line at the edges.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The result</h2><p>\\n\\n</p><p>Dark red, at the end.</p><p>\\n\\n</p><ul><li><b>Seamless Preview Pixaroma (the repeat + seam check)</b> - Shows the picture repeated, so you can see how the pattern looks as wallpaper or fabric, and checks the edges: <b>PASS</b> means no line where the edges meet. Click its <b>view</b> row (it shows <b>2x2</b>) to see it as 3x3, Offset (the corners meet in the middle), Half-drop or Half-brick.</li><li><b>Save Image Pixaroma (saves what you picked)</b> - Saves every picture to the folder and file name you set, and shows them on the node. <code>%input%</code> in the name becomes the wired name, so each result keeps the name of its picture. An empty folder box means ComfyUI's own output folder; a <code>/</code> in the name makes a subfolder.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"info\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Readouts</h2><p>\\n\\n</p><p>Dark. Nothing to set: they show you what happened.</p><p>\\n\\n</p><ul><li><b>Run Timer</b> - The dark clock above the result shows how long the last Run took.</li></ul><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Nodes Info\",\"icon\":\"node-v5\",\"color\":\"#3d7cc9\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>WHAT EACH NODE DOES</h1><p>\\n\\n</p><p>The colour of a node tells you what kind of node it is. Nothing here needs changing except the blue ones (and an orange one whose model file sits in another folder on your PC).</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Models to download</h2><p>\\n\\n</p><p>Orange. Each one needs a file from the <b>Download Models</b> note. Shown as missing, but you have the file in another folder? Click the model name on the node and pick it.</p><p>\\n\\n</p><ul><li><b>Load Diffusion Model (Krea 2 Turbo)</b> - The image model, <b>Krea 2 Turbo</b> from Krea: 8 steps, CFG 1. It understands long, detailed prompts well, so it is the best one here for prints with several motifs.</li><li><b>Load CLIP (Qwen3-VL 4B, reads the prompt)</b> - Reads your prompt and turns the words into something the image model understands.</li><li><b>Load VAE (Qwen Image VAE)</b> - Turns the finished render into a picture you can see, and a picture into the model's own format.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The steps you set</h2><p>\\n\\n</p><p>Blue. These are the only nodes you need to touch; the numbered ones are the steps in How to Use.</p><p>\\n\\n</p><ul><li><b>AI Prompt Pixaroma (1. your idea in a few words)</b> - Type a short idea: <i>tiny red hearts</i>, <i>lemon block print</i>, <i>mossy castle wall</i>. The preset <b>Seamless pattern - prompt from an idea</b> turns it into a full pattern prompt and shows it in the box below. It runs on Qwen3-VL 4B, Krea 2's own text encoder, through the wire from Load CLIP.</li><li><b>Sizes Pixaroma (2. tile size)</b> - The size of ONE tile. 1536 x 1536, 1024 x 1024, 1536 x 1024. 1536 x 1536 is Krea 2's best size for patterns.</li><li><b>Seed Pixaroma (3. fixed or random)</b> - The pattern's seed. <b>F</b> (fixed) gives the same pattern every Run, <b>R</b> (random) a new one each Run. The demo uses seed <b>2</b>. It does not change the prompt: AI Prompt has its own seed.</li><li><b>Seamless Tile Pixaroma (4. which edges join)</b> - Makes the model draw a picture whose edges join: put it next to itself and you see no line. <b>Both</b> joins every edge (patterns, textures), <b>Left and right</b> or <b>Up and down</b> only one pair, <b>Off</b> makes a normal picture. It changes the model AND the VAE, so the VAE Decode takes the VAE from this node.</li><li><b>Switch Pixaroma (what to save)</b> - Picks what Save Image saves. <b>Tile</b>: one tile, the file you repeat in other apps (print, fabric, games). <b>Repeated pattern</b>: the tile repeated the way Seamless Preview's view shows it (2x2, 3x3, Offset...), to show or share the pattern. Click a row's toggle to pick it.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"attention\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Working in the background</h2><p>\\n\\n</p><p>Teal. They run by themselves. The line next to each one says if there is anything worth changing.</p><p>\\n\\n</p><ul><li><b>Krea2 Enhancer Pixaroma (sharper detail)</b> - Gives Krea 2 sharper, bolder detail. On at 0.1, the setting of our Krea 2 workflows. The edges still join with it on.</li><li><b>Model Attention Backend (faster attention)</b> - Switches the model to Comfy Kitchen's faster attention. In our tests the patterns looked the same and the render was 12 to 14 % faster. It is a core ComfyUI node; on a card where it is not available it falls back to the normal attention by itself.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The work</h2><p>\\n\\n</p><p>Green. They run by themselves.</p><p>\\n\\n</p><ul><li><b>CLIP Text Encode (reads the prompt)</b> - Reads the prompt through the text encoder.</li><li><b>ConditioningZeroOut (empty negative)</b> - An empty negative prompt. Krea 2 Turbo runs at CFG 1, where the negative does nothing, but the KSampler still needs one plugged in.</li><li><b>Empty SD3 Latent Image (blank canvas)</b> - The blank canvas the picture is painted on, at the size it receives from Sizes Pixaroma.</li><li><b>KSampler (8 steps)</b> - The render: 8 steps, CFG 1, er_sde, simple, the settings of our Krea 2 workflows.</li><li><b>VAE Decode (uses the Seamless Tile VAE)</b> - Turns the finished render into a picture. Its VAE comes from Seamless Tile Pixaroma: a plain VAE would leave a faint line at the edges.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The result</h2><p>\\n\\n</p><p>Dark red, at the end.</p><p>\\n\\n</p><ul><li><b>Seamless Preview Pixaroma (the repeat + seam check)</b> - Shows the picture repeated, so you can see how the pattern looks as wallpaper or fabric, and checks the edges: <b>PASS</b> means no line where the edges meet. Click its <b>view</b> row (it shows <b>2x2</b>) to see it as 3x3, Offset (the corners meet in the middle), Half-drop or Half-brick.</li><li><b>Save Image Pixaroma (saves what you picked)</b> - Saves every picture to the folder and file name you set, and shows them on the node. <code>%input%</code> in the name becomes the wired name, so each result keeps the name of its picture. An empty folder box means ComfyUI's own output folder; a <code>/</code> in the name makes a subfolder.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"info\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Readouts</h2><p>\\n\\n</p><p>Dark. Nothing to set: they show you what happened.</p><p>\\n\\n</p><ul><li><b>Run Timer</b> - The dark clock above the result shows how long the last Run took.</li></ul><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Nodes Info\",\"icon\":\"node-v5\",\"color\":\"#3d7cc9\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 22,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        504
+      ],
+      "size": [
+        180,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>RUN TIMES</h1><p>\\n\\n</p><p>Measured on a <b>24 GB RTX 4090</b> with this workflow, with the models already loaded. A different card gives different numbers, but the shape holds: the time grows with the number of pictures and their size.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><table class=\\\"pix-note-grid\\\" style=\\\"--pix-note-grid-border: #f66744; --pix-note-grid-header-bg: #1a1a1a\\\"><thead><tr><th>What</th><th>Time</th></tr></thead><tbody><tr><td>AI Prompt writing the prompt</td><td>about 1 s</td></tr><tr><td>One tile, 1536 x 1536</td><td>about 13 s</td></tr><tr><td>A new idea (prompt + tile)</td><td>about 14 s</td></tr></tbody></table><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The first Run of the session</h2><p>\\n\\n</p><p>The first Run after starting ComfyUI also has to load the models from disk (Krea 2 and its text encoder, about 18 GB together; AI Prompt uses the same text encoder), so it takes longer. After that they stay loaded.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"run-timer\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;On a 16 GB card</h2><p>\\n\\n</p><p>Two testers timed these workflows on 16 GB cards:</p><p>\\n\\n</p><ul><li>A <b>1536 x 1536</b> tile took about <b>45 s</b> on every Run on an RTX 4060 Ti with 32 GB of RAM, and about <b>20 s</b> on an RTX 5080 with 64 GB of RAM. Krea 2 and its text encoder (about 18 GB together) do not both fit in 16 GB.</li></ul><p>\\n\\n</p><h2><span data-ic=\\\"run-timer\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;On an 8 GB card</h2><p>\\n\\n</p><p>A tester timed it on an <b>RTX 4070 Laptop</b> (8 GB) with 32 GB of RAM: a <b>1536 x 1536</b> tile took about <b>1 min 30 s</b>, the AI Prompt step included.</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Run Times\",\"icon\":\"run-timer\",\"color\":\"#3f9a4f\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>RUN TIMES</h1><p>\\n\\n</p><p>Measured on a <b>24 GB RTX 4090</b> with this workflow, with the models already loaded. A different card gives different numbers, but the shape holds: the time grows with the number of pictures and their size.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><table class=\\\"pix-note-grid\\\" style=\\\"--pix-note-grid-border: #f66744; --pix-note-grid-header-bg: #1a1a1a\\\"><thead><tr><th>What</th><th>Time</th></tr></thead><tbody><tr><td>AI Prompt writing the prompt</td><td>about 1 s</td></tr><tr><td>One tile, 1536 x 1536</td><td>about 13 s</td></tr><tr><td>A new idea (prompt + tile)</td><td>about 14 s</td></tr></tbody></table><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The first Run of the session</h2><p>\\n\\n</p><p>The first Run after starting ComfyUI also has to load the models from disk (Krea 2 and its text encoder, about 18 GB together; AI Prompt uses the same text encoder), so it takes longer. After that they stay loaded.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"run-timer\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;On a 16 GB card</h2><p>\\n\\n</p><p>Two testers timed these workflows on 16 GB cards:</p><p>\\n\\n</p><ul><li>A <b>1536 x 1536</b> tile took about <b>45 s</b> on every Run on an RTX 4060 Ti with 32 GB of RAM, and about <b>20 s</b> on an RTX 5080 with 64 GB of RAM. Krea 2 and its text encoder (about 18 GB together) do not both fit in 16 GB.</li></ul><p>\\n\\n</p><h2><span data-ic=\\\"run-timer\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;On an 8 GB card</h2><p>\\n\\n</p><p>A tester timed it on an <b>RTX 4070 Laptop</b> (8 GB) with 32 GB of RAM: a <b>1536 x 1536</b> tile took about <b>1 min 30 s</b>, the AI Prompt step included.</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Run Times\",\"icon\":\"run-timer\",\"color\":\"#3f9a4f\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 23,
+      "type": "PixaromaRunTimer",
+      "pos": [
+        3087,
+        110
+      ],
+      "size": [
+        141,
+        50
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "11d350005375598bf3b29e044965694b487b8c6d",
+        "Node name for S&R": "PixaromaRunTimer"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      10,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      3,
+      0,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      4,
+      11,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      2,
+      0,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      7,
+      0,
+      8,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      12,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      7,
+      0,
+      13,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      8,
+      0,
+      13,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      9,
+      0,
+      13,
+      3,
+      "LATENT"
+    ],
+    [
+      11,
+      13,
+      0,
+      14,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      11,
+      1,
+      14,
+      1,
+      "VAE"
+    ],
+    [
+      13,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
+      15,
+      1,
+      16,
+      1,
+      "IMAGE"
+    ],
+    [
+      16,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      2,
+      0,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      18,
+      4,
+      0,
+      7,
+      1,
+      "STRING"
+    ],
+    [
+      19,
+      5,
+      0,
+      9,
+      0,
+      "INT"
+    ],
+    [
+      20,
+      5,
+      1,
+      9,
+      1,
+      "INT"
+    ],
+    [
+      21,
+      6,
+      0,
+      13,
+      4,
+      "INT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        458.2307692307692,
+        161.3846153846154
+      ]
+    }
+  },
+  "version": 0.4
+}

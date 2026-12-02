@@ -1,0 +1,1635 @@
+{
+  "revision": 0,
+  "last_node_id": 24,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        218
+      ],
+      "size": [
+        420,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "weight_dtype",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load Diffusion Model (FLUX 3 Klein, distilled)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "flux3\\flux3-image-klein-int8-convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "flux3\\flux3-image-klein-int8-convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#f66744",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        356
+      ],
+      "size": [
+        420,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Load CLIP (Qwen3-VL 4B, reads the prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_int8_convrot.safetensors",
+        "flux3",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+        "type": "flux3",
+        "device": "default"
+      },
+      "color": "#f66744",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        518
+      ],
+      "size": [
+        420,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Load VAE (Flux 2 VAE)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      },
+      "color": "#f66744",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 4,
+      "type": "PixaromaPrompt",
+      "pos": [
+        460,
+        218
+      ],
+      "size": [
+        500,
+        420
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "text",
+          "localized_name": "text_in",
+          "name": "text_in",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "Prompt Pixaroma (1. your material)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaPrompt",
+        "promptState": {
+          "text": "A photorealistic close-up texture of an old cobblestone street, seen straight from above in flat, even, diffuse light. Rounded, rough grey and brown granite cobbles of slightly different sizes are packed in uneven rows, with deep, dark gaps of soil and grit between them. Each cobble has a worn, smooth top and a few small chips and specks. The main colours are grey, warm brown and dark earth in the gaps, covering the whole surface evenly.",
+          "order": "mine",
+          "sep": ", ",
+          "accent": null,
+          "showExpanded": false
+        }
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "pix_prompt_ui": ""
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 5,
+      "type": "PixaromaSizes",
+      "pos": [
+        1000,
+        218
+      ],
+      "size": [
+        266,
+        224
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "links": [
+            12
+          ]
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "links": [
+            13
+          ]
+        },
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "title": "Sizes Pixaroma (2. tile size)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaSizes",
+        "sizesState": "{\"version\":1,\"sizes\":[[1024,1024],[1536,1536],[1536,1024]],\"selected\":0,\"orientation\":\"landscape\",\"snap\":16,\"accent\":null,\"collapsed\":false,\"starred\":[],\"w\":1024,\"h\":1024}"
+      },
+      "widgets_values": [
+        {
+          "version": 1,
+          "sizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1536,
+              1536
+            ],
+            [
+              1536,
+              1024
+            ]
+          ],
+          "selected": 0,
+          "orientation": "landscape",
+          "snap": 16,
+          "accent": null,
+          "collapsed": false,
+          "starred": [],
+          "tags": {},
+          "w": 1024,
+          "h": 1024
+        }
+      ],
+      "widgets_values_named": {
+        "sizes_ui": {
+          "version": 1,
+          "sizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1536,
+              1536
+            ],
+            [
+              1536,
+              1024
+            ]
+          ],
+          "selected": 0,
+          "orientation": "landscape",
+          "snap": 16,
+          "accent": null,
+          "collapsed": false,
+          "starred": [],
+          "tags": {},
+          "w": 1024,
+          "h": 1024
+        }
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 6,
+      "type": "PixaromaSeed",
+      "pos": [
+        1000,
+        520
+      ],
+      "size": [
+        320,
+        86
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Seed Pixaroma (3. fixed or random)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaSeed",
+        "seedState": "{\"seed\":1,\"mode\":\"fixed\",\"compact\":true,\"digits\":16}"
+      },
+      "widgets_values": [
+        {
+          "seed": 1,
+          "mode": "fixed",
+          "compact": true,
+          "digits": 16
+        }
+      ],
+      "widgets_values_named": {
+        "seed_ui": {
+          "seed": 1,
+          "mode": "fixed",
+          "compact": true,
+          "digits": 16
+        }
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1424,
+        218
+      ],
+      "size": [
+        400,
+        88
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4,
+            6
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (reads the prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 8,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1424,
+        362
+      ],
+      "size": [
+        338,
+        26
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "ConditioningZeroOut (empty negative)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 9,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        1424,
+        444
+      ],
+      "size": [
+        317,
+        106
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 12
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 13
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Empty Flux 2 Latent (blank canvas)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 10,
+      "type": "SeamlessTilePixaroma",
+      "pos": [
+        1000,
+        684
+      ],
+      "size": [
+        384,
+        78
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        },
+        {
+          "localized_name": "tile",
+          "name": "tile",
+          "type": "COMBO",
+          "widget": {
+            "name": "tile"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "Seamless Tile Pixaroma (4. which edges join)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "SeamlessTilePixaroma"
+      },
+      "widgets_values": [
+        "Both"
+      ],
+      "widgets_values_named": {
+        "tile": "Both"
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [
+        1424,
+        606
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 14
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "KSampler (15 steps)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        0,
+        "fixed",
+        15,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 15,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [
+        1424,
+        924
+      ],
+      "size": [
+        363,
+        46
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 9
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "VAE Decode (uses the Seamless Tile VAE)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "VAEDecode"
+      },
+      "color": "#254f27",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 13,
+      "type": "SeamlessMaterialPixaroma",
+      "pos": [
+        1864,
+        218
+      ],
+      "size": [
+        384,
+        282
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "roughness_min",
+          "name": "roughness_min",
+          "type": "FLOAT",
+          "widget": {
+            "name": "roughness_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "roughness_max",
+          "name": "roughness_max",
+          "type": "FLOAT",
+          "widget": {
+            "name": "roughness_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "invert_height",
+          "name": "invert_height",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "invert_height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "normal_format",
+          "name": "normal_format",
+          "type": "COMBO",
+          "widget": {
+            "name": "normal_format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "save_files",
+          "name": "save_files",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_files"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "save_to",
+          "name": "save_to",
+          "type": "STRING",
+          "widget": {
+            "name": "save_to"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "color",
+          "name": "color",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "localized_name": "roughness",
+          "name": "roughness",
+          "type": "IMAGE",
+          "links": [
+            19
+          ]
+        },
+        {
+          "localized_name": "normal",
+          "name": "normal",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        },
+        {
+          "localized_name": "ao",
+          "name": "ao",
+          "type": "IMAGE",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "Seamless Material Pixaroma (5. the 3D maps)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "SeamlessMaterialPixaroma"
+      },
+      "widgets_values": [
+        1,
+        0.55,
+        0.9,
+        false,
+        "OpenGL (Blender)",
+        true,
+        "materials/cobblestones"
+      ],
+      "widgets_values_named": {
+        "strength": 1,
+        "roughness_min": 0.55,
+        "roughness_max": 0.9,
+        "invert_height": false,
+        "normal_format": "OpenGL (Blender)",
+        "save_files": true,
+        "save_to": "materials/cobblestones"
+      },
+      "color": "#14436c",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 14,
+      "type": "SeamlessPreviewPixaroma",
+      "pos": [
+        2288,
+        218
+      ],
+      "size": [
+        440,
+        540
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "localized_name": "view",
+          "name": "view",
+          "type": "COMBO",
+          "widget": {
+            "name": "view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "tiled",
+          "name": "tiled",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Seamless Preview Pixaroma (color)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "SeamlessPreviewPixaroma"
+      },
+      "widgets_values": [
+        "2x2"
+      ],
+      "widgets_values_named": {
+        "view": "2x2"
+      },
+      "color": "#4f2525",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 15,
+      "type": "SeamlessPreviewPixaroma",
+      "pos": [
+        2768,
+        218
+      ],
+      "size": [
+        440,
+        540
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "localized_name": "view",
+          "name": "view",
+          "type": "COMBO",
+          "widget": {
+            "name": "view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "tiled",
+          "name": "tiled",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Seamless Preview Pixaroma (normal)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "SeamlessPreviewPixaroma"
+      },
+      "widgets_values": [
+        "2x2"
+      ],
+      "widgets_values_named": {
+        "view": "2x2"
+      },
+      "color": "#4f2525",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 16,
+      "type": "SeamlessPreviewPixaroma",
+      "pos": [
+        3248,
+        218
+      ],
+      "size": [
+        440,
+        540
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        },
+        {
+          "localized_name": "view",
+          "name": "view",
+          "type": "COMBO",
+          "widget": {
+            "name": "view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "tiled",
+          "name": "tiled",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Seamless Preview Pixaroma (height)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "SeamlessPreviewPixaroma"
+      },
+      "widgets_values": [
+        "2x2"
+      ],
+      "widgets_values_named": {
+        "view": "2x2"
+      },
+      "color": "#4f2525",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 17,
+      "type": "SeamlessPreviewPixaroma",
+      "pos": [
+        2288,
+        836
+      ],
+      "size": [
+        440,
+        540
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "localized_name": "view",
+          "name": "view",
+          "type": "COMBO",
+          "widget": {
+            "name": "view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "tiled",
+          "name": "tiled",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Seamless Preview Pixaroma (roughness)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "SeamlessPreviewPixaroma"
+      },
+      "widgets_values": [
+        "2x2"
+      ],
+      "widgets_values_named": {
+        "view": "2x2"
+      },
+      "color": "#4f2525",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 18,
+      "type": "SeamlessPreviewPixaroma",
+      "pos": [
+        2768,
+        836
+      ],
+      "size": [
+        440,
+        540
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 20
+        },
+        {
+          "localized_name": "view",
+          "name": "view",
+          "type": "COMBO",
+          "widget": {
+            "name": "view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "tiled",
+          "name": "tiled",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Seamless Preview Pixaroma (AO)",
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "SeamlessPreviewPixaroma"
+      },
+      "widgets_values": [
+        "2x2"
+      ],
+      "widgets_values_named": {
+        "view": "2x2"
+      },
+      "color": "#4f2525",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 19,
+      "type": "PixaromaLabel",
+      "pos": [
+        -289,
+        84
+      ],
+      "size": [
+        696,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaLabel"
+      },
+      "widgets_values": [
+        "{\"text\":\"FLUX 3 Klein - Seamless 3D Material for Blender\",\"fontSize\":31,\"fontFamily\":\"Arial\",\"fontColor\":\"#ffffff\",\"textAlign\":\"left\",\"backgroundColor\":\"#f66744\",\"padding\":10,\"borderRadius\":0,\"opacity\":1,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"FLUX 3 Klein - Seamless 3D Material for Blender\",\"fontSize\":31,\"fontFamily\":\"Arial\",\"fontColor\":\"#ffffff\",\"textAlign\":\"left\",\"backgroundColor\":\"#f66744\",\"padding\":10,\"borderRadius\":0,\"opacity\":1,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 20,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        189
+      ],
+      "size": [
+        249,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>MODELS AND NODES USED IN THIS WORKFLOW</h1><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Made and tested on <b>ComfyUI 0.45.2</b>. On an older ComfyUI a node can show red or a model may not load (Model Attention Backend came in 0.32.0): update ComfyUI first.</p><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;FLUX 3 needs <b>ComfyUI 0.41.0 or newer</b>, the first version with FLUX 3. On an older ComfyUI, Load CLIP has no <b>flux3</b> type and some nodes show red: update ComfyUI first.</p><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;FLUX 3 needs a free approval first (one time only)</h2><p>\\n\\n</p><p>Black Forest Labs keeps the FLUX 3 files behind a short approval on Hugging Face. Until you do it, every FLUX 3 download link below answers <i>\\\"Access to model ... is restricted ... Please log in\\\"</i>.</p><p>\\n\\n</p><ol><li>Log in to Hugging Face (a free account).</li><li>Open the FLUX 3 model page with the button below and click <b>Agree and access repository</b>. Access is given at once.</li><li>Now the download links below work, in the same browser.</li></ol><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">FLUX 3 Klein on Hugging Face</a></span>&nbsp;</p><p>\\n\\n</p><p><span data-ic=\\\"idea\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Downloading with ComfyUI-Manager or a script needs a Hugging Face token as well (<code>hf auth login</code>). In the browser, being logged in is enough.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load Diffusion Model</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download flux3-image-klein-int8-convrot.safetensors<span class=\\\"pix-note-btnsize\\\">5.83 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/diffusion_models/flux3</div><p>\\n\\n</p><p>Create the <code>flux3</code> folder if it does not exist.</p><p>\\n\\n</p><p>Take the file WITHOUT <code>base</code> in its name: that is the <b>distilled</b> (fast) model these workflows use. The files with <code>base</code> in the name are the <b>base</b> model, made for training LoRAs: it needs CFG 3.5 and 25 to 50 steps, and at the settings here (15 steps, CFG 1) its pictures come out smeared and broken.</p><p>\\n\\n</p><p>Already have <code>flux3_image_klein_sd_int8_convrot.safetensors</code>? That is the same file under its first name (ComfyUI's own template used it at launch). Pick it in this node instead of downloading it again.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"CLIP\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load CLIP</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download qwen3vl_4b_int8_convrot.safetensors<span class=\\\"pix-note-btnsize\\\">4.86 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/text_encoders</div><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"VAE\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load VAE</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download flux2-vae.safetensors<span class=\\\"pix-note-btnsize\\\">336 MB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/vae</div><p>\\n\\n</p><p>The same file as Flux 2 Klein: if you have it, skip this one.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;License</h2><p>\\n\\n</p><p>FLUX 3 Image Klein is released under the <b>FLUX Kommunity License</b>. You may use the pictures commercially only while your yearly revenue (all the money coming in, before costs), together with any company you belong to, is <b>under US$5 million</b>. Read it before you use the model for paid work.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">FLUX 3 Klein model page</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;After placing the files, restart ComfyUI or refresh model lists using the <b>R</b> shortcut. Already have a model in another folder? Click its name on the orange Load node and pick it from the list.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"nodes-installed\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Nodes Installed from Manager</h2><p>\\n\\n</p><ul><li>Pixaroma: <b>update to the latest version</b> (these workflows need at least <b>1.4.261</b>). A node shows red or missing? Update Pixaroma.</li></ul><p>\\n\\n</p><p><b>Which version is the newest?</b> The <b>Latest Pixaroma version</b> button shows it and what is new in it. The help page has the update steps for every kind of install.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/latest/?need=1.4.261\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Latest Pixaroma version</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/#update\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">How to update Pixaroma</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"puzzle\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something missing?</h2><p>\\n\\n</p><p>Each button opens a short video that shows the fix, with the steps written under it.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-nodes/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Red or missing nodes</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-models/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">A model file is missing</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/refresh/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Buttons missing after an update</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"pixaroma\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Resources</h2><p>\\n\\n</p><p>\\n  <a class=\\\"pix-note-discord\\\" href=\\\"https://discord.com/invite/gggpkVgBf3\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Join Discord</a>&nbsp;\\n  <a class=\\\"pix-note-yt\\\" href=\\\"https://www.youtube.com/@pixaroma\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Pixaroma YouTube Channel</a>&nbsp;\\n  <span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/report/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Ask for help</a></span>&nbsp;\\n</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Download Models\",\"icon\":\"download-model\",\"color\":\"#f66744\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>MODELS AND NODES USED IN THIS WORKFLOW</h1><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Made and tested on <b>ComfyUI 0.45.2</b>. On an older ComfyUI a node can show red or a model may not load (Model Attention Backend came in 0.32.0): update ComfyUI first.</p><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;FLUX 3 needs <b>ComfyUI 0.41.0 or newer</b>, the first version with FLUX 3. On an older ComfyUI, Load CLIP has no <b>flux3</b> type and some nodes show red: update ComfyUI first.</p><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;FLUX 3 needs a free approval first (one time only)</h2><p>\\n\\n</p><p>Black Forest Labs keeps the FLUX 3 files behind a short approval on Hugging Face. Until you do it, every FLUX 3 download link below answers <i>\\\"Access to model ... is restricted ... Please log in\\\"</i>.</p><p>\\n\\n</p><ol><li>Log in to Hugging Face (a free account).</li><li>Open the FLUX 3 model page with the button below and click <b>Agree and access repository</b>. Access is given at once.</li><li>Now the download links below work, in the same browser.</li></ol><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">FLUX 3 Klein on Hugging Face</a></span>&nbsp;</p><p>\\n\\n</p><p><span data-ic=\\\"idea\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Downloading with ComfyUI-Manager or a script needs a Hugging Face token as well (<code>hf auth login</code>). In the browser, being logged in is enough.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load Diffusion Model</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download flux3-image-klein-int8-convrot.safetensors<span class=\\\"pix-note-btnsize\\\">5.83 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/diffusion_models/flux3</div><p>\\n\\n</p><p>Create the <code>flux3</code> folder if it does not exist.</p><p>\\n\\n</p><p>Take the file WITHOUT <code>base</code> in its name: that is the <b>distilled</b> (fast) model these workflows use. The files with <code>base</code> in the name are the <b>base</b> model, made for training LoRAs: it needs CFG 3.5 and 25 to 50 steps, and at the settings here (15 steps, CFG 1) its pictures come out smeared and broken.</p><p>\\n\\n</p><p>Already have <code>flux3_image_klein_sd_int8_convrot.safetensors</code>? That is the same file under its first name (ComfyUI's own template used it at launch). Pick it in this node instead of downloading it again.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"CLIP\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load CLIP</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download qwen3vl_4b_int8_convrot.safetensors<span class=\\\"pix-note-btnsize\\\">4.86 GB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/text_encoders</div><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"VAE\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Load VAE</h2><p>\\n\\n</p><p>\\n<span class=\\\"pix-note-btnblock\\\">\\n  <a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download flux2-vae.safetensors<span class=\\\"pix-note-btnsize\\\">336 MB</span></a>\\n</span>&nbsp;\\n</p><p>\\n\\n</p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #f66744\\\">Place in: ComfyUI/models/vae</div><p>\\n\\n</p><p>The same file as Flux 2 Klein: if you have it, skip this one.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;License</h2><p>\\n\\n</p><p>FLUX 3 Image Klein is released under the <b>FLUX Kommunity License</b>. You may use the pictures commercially only while your yearly revenue (all the money coming in, before costs), together with any company you belong to, is <b>under US$5 million</b>. Read it before you use the model for paid work.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">FLUX 3 Klein model page</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;After placing the files, restart ComfyUI or refresh model lists using the <b>R</b> shortcut. Already have a model in another folder? Click its name on the orange Load node and pick it from the list.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"nodes-installed\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Nodes Installed from Manager</h2><p>\\n\\n</p><ul><li>Pixaroma: <b>update to the latest version</b> (these workflows need at least <b>1.4.261</b>). A node shows red or missing? Update Pixaroma.</li></ul><p>\\n\\n</p><p><b>Which version is the newest?</b> The <b>Latest Pixaroma version</b> button shows it and what is new in it. The help page has the update steps for every kind of install.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/latest/?need=1.4.261\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Latest Pixaroma version</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/#update\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">How to update Pixaroma</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"puzzle\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something missing?</h2><p>\\n\\n</p><p>Each button opens a short video that shows the fix, with the steps written under it.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-nodes/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Red or missing nodes</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/missing-models/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">A model file is missing</a></span>&nbsp;<span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/refresh/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Buttons missing after an update</a></span>&nbsp;</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"pixaroma\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Resources</h2><p>\\n\\n</p><p>\\n  <a class=\\\"pix-note-discord\\\" href=\\\"https://discord.com/invite/gggpkVgBf3\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Join Discord</a>&nbsp;\\n  <a class=\\\"pix-note-yt\\\" href=\\\"https://www.youtube.com/@pixaroma\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Pixaroma YouTube Channel</a>&nbsp;\\n  <span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/report/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Ask for help</a></span>&nbsp;\\n</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Download Models\",\"icon\":\"download-model\",\"color\":\"#f66744\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 21,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        294
+      ],
+      "size": [
+        191,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>HOW TO USE</h1><p>\\n\\n</p><p>Make a 3D material that repeats with no visible edge. <b>FLUX 3 Klein</b> draws a material seen from above, <b>Seamless Tile Pixaroma</b> makes its edges join, and <b>Seamless Material Pixaroma</b> turns it into the five maps a 3D program uses. Every map is seamless too, so the material covers a floor or a wall with no line.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"to-do\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Steps</h2><p>\\n\\n</p><ol><li>Describe your material in <b>Prompt Pixaroma</b> (1). Start with <i>A photorealistic close-up texture of ...</i> and say it is <i>seen straight from above in flat, even, diffuse light</i>.</li><li>Pick the size of one tile on <b>Sizes Pixaroma</b> (2).</li><li>Leave the seed (3) on <b>F</b> to repeat a material, or switch it to <b>R</b> for a new one each Run.</li><li>Leave <b>Seamless Tile Pixaroma</b> (4) on <b>Both</b>.</li><li>On <b>Seamless Material Pixaroma</b> (5), type a name in <b>save_to</b>, then press <b>Run</b>. <b>materials/cobblestones</b> saves the five files in <code>ComfyUI/output/materials/cobblestones_001</code>. The five <b>Seamless Preview</b> nodes show each map repeated, with its seam check.</li></ol><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"folder-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;In Blender</h2><p>\\n\\n</p><ol><li>Once: in <b>Edit > Preferences > Add-ons</b>, search <b>Node Wrangler</b> and tick it. It comes with Blender, switched off.</li><li>Add a plane. Open the <b>Shading</b> tab and click <b>New</b> to give it a material.</li><li>Click the <b>Principled BSDF</b> node and press <b>Ctrl+Shift+T</b>.</li><li>Open the folder the node saved, press <b>A</b> to select all five files, and click <b>Add Principled Texture Setup</b>.</li><li>In the <b>Mapping</b> node, set <b>Scale</b> X and Y to <b>4</b>. The tile now repeats 4 times each way.</li></ol><p>\\n\\n</p><p>Node Wrangler connects color, roughness, the normal map and the height (as bump). It loads AO too but leaves it unconnected: Blender makes its own shadows. Tested in Blender 5.2.2 with Cycles and EEVEE.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Good to know</h2><p>\\n\\n</p><ul><li><b>The relief comes from brightness: dark means deep.</b> That is right for stone, cobbles, bricks with dark gaps, wood planks and tiles. It is wrong where a dark colour is not deeper, like a dark flower on a pale print. So use it on materials, not on printed patterns. That is why the prompt asks for <i>dark gaps</i>.</li><li><b>Light mortar between darker bricks?</b> Switch <b>invert_height</b> on, so the light parts become the deep ones.</li><li><b>strength</b> sets how deep the normal map looks. 1 suits most stone and wood; above 2, stains and dark spots start to look like pits.</li><li><b>A new folder for new maps:</b> each Run that makes a new tile or new settings saves to the next number (<code>cobblestones_002</code> ...), so the highest number is the newest. A Run with nothing changed saves nothing new.</li><li><b>The seam check</b> on Seamless Preview: <b>PASS</b> means no line where the edges meet. It checks the join, not the picture, so look at the repeat too, for a line or a block the tile itself draws. <b>WARN</b> can be a line of the pattern itself that happens to sit on the edge, like a joint between two planks or tiles: click the <b>view</b> row on Seamless Preview (it shows <b>2x2</b>), pick <b>Offset</b>, which puts the corners in the middle, and look. <b>FAIL</b> means a visible line. That is expected with Seamless Tile on <b>Off</b>, and on the edges you did not pick with <b>Left and right</b> or <b>Up and down</b>. On <b>Both</b>, check that VAE Decode takes its VAE from Seamless Tile Pixaroma.</li><li>FLUX 3 needs a one-time free approval on Hugging Face before the download: the Download Models note shows how.</li><li>FLUX 3's license allows commercial use only while your yearly revenue is under US$5 million (see Download Models).</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"question-mark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something not working?</h2><p>\\n\\n</p><p>Each button opens the answer on the Pixaroma help page.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/look/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Nodes look different from the video</a></span>&nbsp;</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"How to Use\",\"icon\":\"to-do\",\"color\":\"#2a9d8f\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>HOW TO USE</h1><p>\\n\\n</p><p>Make a 3D material that repeats with no visible edge. <b>FLUX 3 Klein</b> draws a material seen from above, <b>Seamless Tile Pixaroma</b> makes its edges join, and <b>Seamless Material Pixaroma</b> turns it into the five maps a 3D program uses. Every map is seamless too, so the material covers a floor or a wall with no line.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"to-do\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Steps</h2><p>\\n\\n</p><ol><li>Describe your material in <b>Prompt Pixaroma</b> (1). Start with <i>A photorealistic close-up texture of ...</i> and say it is <i>seen straight from above in flat, even, diffuse light</i>.</li><li>Pick the size of one tile on <b>Sizes Pixaroma</b> (2).</li><li>Leave the seed (3) on <b>F</b> to repeat a material, or switch it to <b>R</b> for a new one each Run.</li><li>Leave <b>Seamless Tile Pixaroma</b> (4) on <b>Both</b>.</li><li>On <b>Seamless Material Pixaroma</b> (5), type a name in <b>save_to</b>, then press <b>Run</b>. <b>materials/cobblestones</b> saves the five files in <code>ComfyUI/output/materials/cobblestones_001</code>. The five <b>Seamless Preview</b> nodes show each map repeated, with its seam check.</li></ol><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"folder-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;In Blender</h2><p>\\n\\n</p><ol><li>Once: in <b>Edit > Preferences > Add-ons</b>, search <b>Node Wrangler</b> and tick it. It comes with Blender, switched off.</li><li>Add a plane. Open the <b>Shading</b> tab and click <b>New</b> to give it a material.</li><li>Click the <b>Principled BSDF</b> node and press <b>Ctrl+Shift+T</b>.</li><li>Open the folder the node saved, press <b>A</b> to select all five files, and click <b>Add Principled Texture Setup</b>.</li><li>In the <b>Mapping</b> node, set <b>Scale</b> X and Y to <b>4</b>. The tile now repeats 4 times each way.</li></ol><p>\\n\\n</p><p>Node Wrangler connects color, roughness, the normal map and the height (as bump). It loads AO too but leaves it unconnected: Blender makes its own shadows. Tested in Blender 5.2.2 with Cycles and EEVEE.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Good to know</h2><p>\\n\\n</p><ul><li><b>The relief comes from brightness: dark means deep.</b> That is right for stone, cobbles, bricks with dark gaps, wood planks and tiles. It is wrong where a dark colour is not deeper, like a dark flower on a pale print. So use it on materials, not on printed patterns. That is why the prompt asks for <i>dark gaps</i>.</li><li><b>Light mortar between darker bricks?</b> Switch <b>invert_height</b> on, so the light parts become the deep ones.</li><li><b>strength</b> sets how deep the normal map looks. 1 suits most stone and wood; above 2, stains and dark spots start to look like pits.</li><li><b>A new folder for new maps:</b> each Run that makes a new tile or new settings saves to the next number (<code>cobblestones_002</code> ...), so the highest number is the newest. A Run with nothing changed saves nothing new.</li><li><b>The seam check</b> on Seamless Preview: <b>PASS</b> means no line where the edges meet. It checks the join, not the picture, so look at the repeat too, for a line or a block the tile itself draws. <b>WARN</b> can be a line of the pattern itself that happens to sit on the edge, like a joint between two planks or tiles: click the <b>view</b> row on Seamless Preview (it shows <b>2x2</b>), pick <b>Offset</b>, which puts the corners in the middle, and look. <b>FAIL</b> means a visible line. That is expected with Seamless Tile on <b>Off</b>, and on the edges you did not pick with <b>Left and right</b> or <b>Up and down</b>. On <b>Both</b>, check that VAE Decode takes its VAE from Seamless Tile Pixaroma.</li><li>FLUX 3 needs a one-time free approval on Hugging Face before the download: the Download Models note shows how.</li><li>FLUX 3's license allows commercial use only while your yearly revenue is under US$5 million (see Download Models).</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"question-mark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Something not working?</h2><p>\\n\\n</p><p>Each button opens the answer on the Pixaroma help page.</p><p>\\n\\n</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-rm\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://workflows.pixaroma.com/help/look/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Nodes look different from the video</a></span>&nbsp;</p><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"How to Use\",\"icon\":\"to-do\",\"color\":\"#2a9d8f\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 22,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        399
+      ],
+      "size": [
+        186,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>WHAT EACH NODE DOES</h1><p>\\n\\n</p><p>The colour of a node tells you what kind of node it is. Nothing here needs changing except the blue ones (and an orange one whose model file sits in another folder on your PC).</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Models to download</h2><p>\\n\\n</p><p>Orange. Each one needs a file from the <b>Download Models</b> note. Shown as missing, but you have the file in another folder? Click the model name on the node and pick it.</p><p>\\n\\n</p><ul><li><b>Load Diffusion Model (FLUX 3 Klein, distilled)</b> - The image model, <b>FLUX 3 Image Klein</b> from Black Forest Labs, the <b>distilled</b> version (no <code>base</code> in the file name): 15 steps, CFG 1.</li><li><b>Load CLIP (Qwen3-VL 4B, reads the prompt)</b> - Reads your prompt and turns the words into something the image model understands.</li><li><b>Load VAE (Flux 2 VAE)</b> - Turns the finished render into a picture you can see, and a picture into the model's own format.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The steps you set</h2><p>\\n\\n</p><p>Blue. These are the only nodes you need to touch; the numbered ones are the steps in How to Use.</p><p>\\n\\n</p><ul><li><b>Prompt Pixaroma (1. your material)</b> - The prompt box. Describe a material seen straight from above in flat light, with dark gaps between its pieces. The How to Use note shows how.</li><li><b>Sizes Pixaroma (2. tile size)</b> - The size of ONE tile. 1024 x 1024, 1536 x 1536, 1536 x 1024. A square tile fits a square of your 3D surface without stretching.</li><li><b>Seed Pixaroma (3. fixed or random)</b> - The seed. <b>F</b> (fixed) gives the same material every Run, <b>R</b> (random) a new one each Run. The demo uses seed <b>1</b>.</li><li><b>Seamless Tile Pixaroma (4. which edges join)</b> - Makes the model draw a picture whose edges join: put it next to itself and you see no line. <b>Both</b> joins every edge (patterns, textures), <b>Left and right</b> or <b>Up and down</b> only one pair, <b>Off</b> makes a normal picture. It changes the model AND the VAE, so the VAE Decode takes the VAE from this node.</li><li><b>Seamless Material Pixaroma (5. the 3D maps)</b> - Turns the tile into the five maps a 3D program uses: <b>color</b>, <b>roughness</b>, <b>normal</b>, <b>height</b> and <b>AO</b>, all seamless. No model: plain image math, under a second. It saves them in a new numbered folder inside ComfyUI's output folder, named so Blender's Node Wrangler loads them in one step. <b>strength</b> sets how deep the normal map looks; <b>invert_height</b> is for light mortar between darker bricks.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The work</h2><p>\\n\\n</p><p>Green. They run by themselves.</p><p>\\n\\n</p><ul><li><b>CLIP Text Encode (reads the prompt)</b> - Reads the prompt through the text encoder.</li><li><b>ConditioningZeroOut (empty negative)</b> - An empty negative prompt. FLUX 3 distilled runs at CFG 1, where the negative does nothing, but the KSampler still needs one plugged in.</li><li><b>Empty Flux 2 Latent (blank canvas)</b> - The blank canvas the picture is painted on, at the size it receives from Sizes Pixaroma.</li><li><b>KSampler (15 steps)</b> - The render: 15 steps, CFG 1, euler, simple, the settings of our FLUX 3 workflows.</li><li><b>VAE Decode (uses the Seamless Tile VAE)</b> - Turns the finished render into a picture. Its VAE comes from Seamless Tile Pixaroma: a plain VAE would leave a faint line at the edges.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The result</h2><p>\\n\\n</p><p>Dark red, at the end.</p><p>\\n\\n</p><ul><li><b>Seamless Preview Pixaroma (color)</b> - The tile itself, repeated 2x2, with the seam check. This is the <b>color</b> map (Base Color in Blender).</li><li><b>Seamless Preview Pixaroma (normal)</b> - The <b>normal</b> map, the blue-purple one: which way each bump faces the light. Its seam check shows it joins too.</li><li><b>Seamless Preview Pixaroma (height)</b> - The <b>height</b> map: white is high, black is deep. Blender uses it as bump.</li><li><b>Seamless Preview Pixaroma (roughness)</b> - The <b>roughness</b> map: white is matte, darker is shinier.</li><li><b>Seamless Preview Pixaroma (AO)</b> - The <b>AO</b> map: dark in the crevices. Blender makes its own shadows, so it is optional there.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"info\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Readouts</h2><p>\\n\\n</p><p>Dark. Nothing to set: they show you what happened.</p><p>\\n\\n</p><ul><li><b>Run Timer</b> - The dark clock above the result shows how long the last Run took.</li></ul><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Nodes Info\",\"icon\":\"node-v5\",\"color\":\"#3d7cc9\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>WHAT EACH NODE DOES</h1><p>\\n\\n</p><p>The colour of a node tells you what kind of node it is. Nothing here needs changing except the blue ones (and an orange one whose model file sits in another folder on your PC).</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"model-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Models to download</h2><p>\\n\\n</p><p>Orange. Each one needs a file from the <b>Download Models</b> note. Shown as missing, but you have the file in another folder? Click the model name on the node and pick it.</p><p>\\n\\n</p><ul><li><b>Load Diffusion Model (FLUX 3 Klein, distilled)</b> - The image model, <b>FLUX 3 Image Klein</b> from Black Forest Labs, the <b>distilled</b> version (no <code>base</code> in the file name): 15 steps, CFG 1.</li><li><b>Load CLIP (Qwen3-VL 4B, reads the prompt)</b> - Reads your prompt and turns the words into something the image model understands.</li><li><b>Load VAE (Flux 2 VAE)</b> - Turns the finished render into a picture you can see, and a picture into the model's own format.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The steps you set</h2><p>\\n\\n</p><p>Blue. These are the only nodes you need to touch; the numbered ones are the steps in How to Use.</p><p>\\n\\n</p><ul><li><b>Prompt Pixaroma (1. your material)</b> - The prompt box. Describe a material seen straight from above in flat light, with dark gaps between its pieces. The How to Use note shows how.</li><li><b>Sizes Pixaroma (2. tile size)</b> - The size of ONE tile. 1024 x 1024, 1536 x 1536, 1536 x 1024. A square tile fits a square of your 3D surface without stretching.</li><li><b>Seed Pixaroma (3. fixed or random)</b> - The seed. <b>F</b> (fixed) gives the same material every Run, <b>R</b> (random) a new one each Run. The demo uses seed <b>1</b>.</li><li><b>Seamless Tile Pixaroma (4. which edges join)</b> - Makes the model draw a picture whose edges join: put it next to itself and you see no line. <b>Both</b> joins every edge (patterns, textures), <b>Left and right</b> or <b>Up and down</b> only one pair, <b>Off</b> makes a normal picture. It changes the model AND the VAE, so the VAE Decode takes the VAE from this node.</li><li><b>Seamless Material Pixaroma (5. the 3D maps)</b> - Turns the tile into the five maps a 3D program uses: <b>color</b>, <b>roughness</b>, <b>normal</b>, <b>height</b> and <b>AO</b>, all seamless. No model: plain image math, under a second. It saves them in a new numbered folder inside ComfyUI's output folder, named so Blender's Node Wrangler loads them in one step. <b>strength</b> sets how deep the normal map looks; <b>invert_height</b> is for light mortar between darker bricks.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"chip\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The work</h2><p>\\n\\n</p><p>Green. They run by themselves.</p><p>\\n\\n</p><ul><li><b>CLIP Text Encode (reads the prompt)</b> - Reads the prompt through the text encoder.</li><li><b>ConditioningZeroOut (empty negative)</b> - An empty negative prompt. FLUX 3 distilled runs at CFG 1, where the negative does nothing, but the KSampler still needs one plugged in.</li><li><b>Empty Flux 2 Latent (blank canvas)</b> - The blank canvas the picture is painted on, at the size it receives from Sizes Pixaroma.</li><li><b>KSampler (15 steps)</b> - The render: 15 steps, CFG 1, euler, simple, the settings of our FLUX 3 workflows.</li><li><b>VAE Decode (uses the Seamless Tile VAE)</b> - Turns the finished render into a picture. Its VAE comes from Seamless Tile Pixaroma: a plain VAE would leave a faint line at the edges.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"checkmark\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The result</h2><p>\\n\\n</p><p>Dark red, at the end.</p><p>\\n\\n</p><ul><li><b>Seamless Preview Pixaroma (color)</b> - The tile itself, repeated 2x2, with the seam check. This is the <b>color</b> map (Base Color in Blender).</li><li><b>Seamless Preview Pixaroma (normal)</b> - The <b>normal</b> map, the blue-purple one: which way each bump faces the light. Its seam check shows it joins too.</li><li><b>Seamless Preview Pixaroma (height)</b> - The <b>height</b> map: white is high, black is deep. Blender uses it as bump.</li><li><b>Seamless Preview Pixaroma (roughness)</b> - The <b>roughness</b> map: white is matte, darker is shinier.</li><li><b>Seamless Preview Pixaroma (AO)</b> - The <b>AO</b> map: dark in the crevices. Blender makes its own shadows, so it is optional there.</li></ul><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"info\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Readouts</h2><p>\\n\\n</p><p>Dark. Nothing to set: they show you what happened.</p><p>\\n\\n</p><ul><li><b>Run Timer</b> - The dark clock above the result shows how long the last Run took.</li></ul><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Nodes Info\",\"icon\":\"node-v5\",\"color\":\"#3d7cc9\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 23,
+      "type": "PixaromaInfo",
+      "pos": [
+        -289,
+        504
+      ],
+      "size": [
+        180,
+        51
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaInfo"
+      },
+      "widgets_values": [
+        "{\"version\":1,\"content\":\"<h1>RUN TIMES</h1><p>\\n\\n</p><p>Measured on a <b>24 GB RTX 4090</b> with this workflow, with the models already loaded. A different card gives different numbers, but the shape holds: the time grows with the number of pictures and their size.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><table class=\\\"pix-note-grid\\\" style=\\\"--pix-note-grid-border: #f66744; --pix-note-grid-header-bg: #1a1a1a\\\"><thead><tr><th>What</th><th>Time</th></tr></thead><tbody><tr><td>One tile, 1024 x 1024 (the demo)</td><td>about 2.5 s</td></tr><tr><td>The five maps</td><td>under 1 s</td></tr><tr><td>1536 x 1536</td><td>about 7 s</td></tr></tbody></table><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The first Run of the session</h2><p>\\n\\n</p><p>The first Run after starting ComfyUI also has to load the models from disk (FLUX 3 and its text encoder, about 11 GB together), so it takes longer. After that they stay loaded.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"run-timer\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;On a 16 GB card</h2><p>\\n\\n</p><p>Two testers timed these workflows on 16 GB cards:</p><p>\\n\\n</p><ul><li>A <b>1024 x 1024</b> tile took about <b>8 s</b> on an RTX 4060 Ti after the first Run; a 1536 x 1536 tile 8 to 9 s on an RTX 5080.</li></ul><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Run Times\",\"icon\":\"run-timer\",\"color\":\"#3f9a4f\"}}"
+      ],
+      "widgets_values_named": {
+        "note_json": "{\"version\":1,\"content\":\"<h1>RUN TIMES</h1><p>\\n\\n</p><p>Measured on a <b>24 GB RTX 4090</b> with this workflow, with the models already loaded. A different card gives different numbers, but the shape holds: the time grows with the number of pictures and their size.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><table class=\\\"pix-note-grid\\\" style=\\\"--pix-note-grid-border: #f66744; --pix-note-grid-header-bg: #1a1a1a\\\"><thead><tr><th>What</th><th>Time</th></tr></thead><tbody><tr><td>One tile, 1024 x 1024 (the demo)</td><td>about 2.5 s</td></tr><tr><td>The five maps</td><td>under 1 s</td></tr><tr><td>1536 x 1536</td><td>about 7 s</td></tr></tbody></table><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;The first Run of the session</h2><p>\\n\\n</p><p>The first Run after starting ComfyUI also has to load the models from disk (FLUX 3 and its text encoder, about 11 GB together), so it takes longer. After that they stay loaded.</p><p>\\n\\n</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #b8b8b8\\\"><p>\\n\\n</p><h2><span data-ic=\\\"run-timer\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;On a 16 GB card</h2><p>\\n\\n</p><p>Two testers timed these workflows on 16 GB cards:</p><p>\\n\\n</p><ul><li>A <b>1024 x 1024</b> tile took about <b>8 s</b> on an RTX 4060 Ti after the first Run; a 1536 x 1536 tile 8 to 9 s on an RTX 5080.</li></ul><p>\\n\\n</p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"backgroundColor\":\"#2a2a2a\",\"info\":{\"title\":\"Run Times\",\"icon\":\"run-timer\",\"color\":\"#3f9a4f\"}}"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 24,
+      "type": "PixaromaRunTimer",
+      "pos": [
+        2587,
+        110
+      ],
+      "size": [
+        141,
+        50
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "0c7dcf5e4a74ff5224b6188d0808fc9a424382dd",
+        "Node name for S&R": "PixaromaRunTimer"
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      3,
+      0,
+      10,
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      2,
+      0,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      10,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      7,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      8,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      9,
+      0,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      9,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      10,
+      10,
+      1,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      11,
+      4,
+      0,
+      7,
+      1,
+      "STRING"
+    ],
+    [
+      12,
+      5,
+      0,
+      9,
+      0,
+      "INT"
+    ],
+    [
+      13,
+      5,
+      1,
+      9,
+      1,
+      "INT"
+    ],
+    [
+      14,
+      6,
+      0,
+      11,
+      4,
+      "INT"
+    ],
+    [
+      15,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      13,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      13,
+      2,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      13,
+      3,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      13,
+      1,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      13,
+      4,
+      18,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        458.2307692307692,
+        161.3846153846154
+      ]
+    }
+  },
+  "version": 0.4
+}
